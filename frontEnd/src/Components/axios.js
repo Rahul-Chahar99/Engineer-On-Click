@@ -5,7 +5,7 @@ import axios from 'axios';
 // For local development, you can create a .env.local file in your `frontEnd` directory with:
 // VITE_API_BASE_URL=http://localhost:8000
 
-let baseURL = import.meta.env.VITE_API_BASE_URL;
+let baseURL = import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL;
 
 // Fix for Mixed Content Error:
 // If the frontend is served over HTTPS, the API request must also be HTTPS.

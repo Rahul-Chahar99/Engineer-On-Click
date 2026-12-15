@@ -209,11 +209,10 @@ const logInUser = asyncHandler(async (req, res) => {
   // path: "/" -> cookie available for entire domain
   // 🔧 LOCAL vs PRODUCTION: Automatically adapts based on NODE_ENV
   const isProduction = process.env.NODE_ENV === "production";
-  const isCrossOrigin = process.env.CROSS_ORIGIN === "true";
   const options = {
     httpOnly: true,
-    secure: isProduction && isCrossOrigin, // true in cross-origin production (HTTPS required), false locally or EC2 HTTP
-    sameSite: isProduction && isCrossOrigin ? "none" : "lax", // "none" for cross-site, "lax" for same-site (EC2)
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
     path: "/",
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   };
@@ -252,11 +251,10 @@ const logOutUser = asyncHandler(async (req, res) => {
 
   // 🔧 LOCAL vs PRODUCTION: Automatically adapts based on NODE_ENV
   const isProduction = process.env.NODE_ENV === "production";
-  const isCrossOrigin = process.env.CROSS_ORIGIN === "true";
   const options = {
     httpOnly: true,
-    secure: isProduction && isCrossOrigin,
-    sameSite: isProduction && isCrossOrigin ? "none" : "lax",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
     path: "/",
   };
 
@@ -448,11 +446,10 @@ const refreshAcessToken = asyncHandler(async (req, res) => {
     }
     // 🔧 LOCAL vs PRODUCTION: Automatically adapts based on NODE_ENV
     const isProduction = process.env.NODE_ENV === "production";
-    const isCrossOrigin = process.env.CROSS_ORIGIN === "true";
     const options = {
       httpOnly: true,
-      secure: isProduction && isCrossOrigin,
-      sameSite: isProduction && isCrossOrigin ? "none" : "lax",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
       path: "/",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     };
@@ -822,17 +819,12 @@ const googleAuthCallback = asyncHandler(async (req, res) => {
   const { accessToken, refreshToken } = await generateAccessAndRefreshToken(
     req.user._id
   );
-  console.log("Access Token--->>",accessToken);
-  console.log("Refresh Token--->>",refreshToken);
-  
-
   // 🔧 LOCAL vs PRODUCTION: Automatically adapts based on NODE_ENV
   const isProduction = process.env.NODE_ENV === "production";
-  const isCrossOrigin = process.env.CROSS_ORIGIN === "true";
   const options = {
     httpOnly: true,
-    secure: isProduction && isCrossOrigin,
-    sameSite: isProduction && isCrossOrigin ? "none" : "lax",
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
     path: "/",
     maxAge: 7 * 24 * 60 * 60 * 1000,
   };

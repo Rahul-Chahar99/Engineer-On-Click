@@ -5,20 +5,23 @@
 ### Environment Variables to Add:
 ```
 NODE_ENV=production
-MONGODB_URI=mongodb+srv://rahulchahar020:rahul123@cluster0.p53naxw.mongodb.net
-CORS_ORIGIN=https://engineer-on-click-6eln.vercel.app
-BACKEND_URL=https://engineer-on-click-2.onrender.com
-PORT=10000
-ACCESS_TOKEN_SECRET=basically_here_we_use_a_complex_String_but_for_now_i_am_using_this_msg_as_a_string
+MONGODB_URI=<your MongoDB connection string>
+CORS_ORIGIN=<your exact frontend origin, e.g. https://your-app.vercel.app>
+BACKEND_URL=<your backend origin, e.g. https://your-api.onrender.com>
+PORT=<port assigned by your host>
+ACCESS_TOKEN_SECRET=<a long random secret>
 ACCESS_TOKEN_EXPIRY=1d
-REFRESH_TOKEN_SECRET=in_this_aslo_same_we_use_a_complex_string
+REFRESH_TOKEN_SECRET=<a different long random secret>
 REFRESH_TOKEN_EXPIRY=10D
-CLOUDINARY_CLOUD_NAME=dcn8jsohi
-CLOUDINARY_API_KEY=766554477756395
-CLOUDINARY_API_SECRET=jTCzB06oB_dJztfwnMZ--wNXDxw
+CLOUDINARY_CLOUD_NAME=<your Cloudinary cloud name>
+CLOUDINARY_API_KEY=<your Cloudinary API key>
+CLOUDINARY_API_SECRET=<your Cloudinary API secret>
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
 ```
+
+Use the exact frontend origin for `CORS_ORIGIN` (no wildcard when credentials are enabled). Production auth cookies are configured for HTTPS and cross-origin requests automatically.
+If real credentials were previously committed in this file, rotate them in the corresponding service dashboards.
 
 ### Settings:
 - Root Directory: `Backend`
